@@ -1,0 +1,6 @@
+httpx==0.28.1
+numpy==2.5.3
+pillow==12.3.0
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1
+python-multipart>=0.0.12,<1

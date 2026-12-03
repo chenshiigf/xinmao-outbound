@@ -1,0 +1,23 @@
+name: xinmao-outbound
+
+services:
+  xinmao-outbound:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xinmao-outbound
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      DASHSCOPE_API_KEY: "${DASHSCOPE_API_KEY}"
+      APP_ACCESS_KEY: "${APP_ACCESS_KEY:-}"
+      XINMAO_DATA_ROOT: "/data"
+      XINMAO_WORK_DIR: "/work"
+      XINMAO_VL_MODEL: "${XINMAO_VL_MODEL:-qwen3-vl-plus}"
+      XINMAO_WORK_TTL_DAYS: "${XINMAO_WORK_TTL_DAYS:-7}"
+    volumes:
+      # 只读挂载：包含 03_向量索引/xinmao_product_vectors_v1.sqlite 与 01_商品图片/展示图片
+      - "${XINMAO_DATA_HOST_DIR:-D:/鑫茂数据中心}:/data:ro"
+      # 临时任务工作区：存放单次出库的裁图、session.json、导出的 PNG 与 confirmed.csv
+      - "${XINMAO_WORK_HOST_DIR:-./work}:/work"

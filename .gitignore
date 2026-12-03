@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+logs/
+work/
+work_docker/
+*.sqlite
+*.sqlite-*
+*.db
+.env
+.env.*
+!.env.example
+*secret*
